@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duafe Natural Care</title>
+<style>
+    body { margin: 0; font-family: Arial, sans-serif; scroll-behavior: smooth; }
+    header, footer { color: white; text-align: center; padding: 1em; background: url('data:image/jpeg;base64,PUT_SOFT_GREEN_IMAGE_BASE64_HERE') no-repeat center/cover; }
+    .banner { background-color: #FFD700; color: #000; text-align: center; padding: 0.5em; font-weight: bold; }
+    nav a { color: white; margin: 0 1em; text-decoration: none; font-weight: bold; }
+    section { padding: 2em; }
+    .bg-section {
+        position: relative;
+        color: white;
+        background: url('data:image/jpeg;base64,PUT_SOFT_GREEN_IMAGE_BASE64_HERE') no-repeat center/cover;
+    }
+    .bg-overlay {
+        background-color: rgba(0,0,0,0.5);
+        padding: 2em;
+        border-radius: 10px;
+    }
+    .service { background-color: #FFF8DC; margin: 1em 0; padding: 1.5em; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .service h3 { margin-top: 0; color: #006400; }
+    .btn { display: inline-block; background-color: #FFD700; color: #000; padding: 1em 2em; margin-top: 0.5em; border-radius: 10px; font-weight: bold; text-decoration: none; }
+    .btn:hover { background-color: #FFC107; }
+    .coming-soon { background-color: #FFD700; color: #000; padding: 0.3em 0.6em; border-radius: 4px; font-weight: bold; }
+    form { margin-top: 1em; }
+    input[type="text"], input[type="email"] { padding: 0.5em; width: 100%; margin-bottom: 0.5em; border: 1px solid #ccc; border-radius: 4px; }
+    input[type="submit"] { background-color: #006400; color: white; border: none; padding: 0.7em; width: 100%; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    input[type="submit"]:hover { background-color: #004d00; }
+    .whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); cursor: pointer; text-decoration: none; }
+    .whatsapp-btn:hover { background-color: #128C7E; }
+    .notice { color: red; font-weight: bold; margin-bottom: 1em; }
+</style>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+    function payWithPaystack(service) {
+        let amount = 50000; // GHS 500 in pesewas
+        let handler = PaystackPop.setup({
+            key: 'pk_live_c66f3f716377277637d56fdf8b2cfa8ae0ab66bf',
+            email: 'duafenaturalcare@gmail.com',
+            amount: amount,
+            currency: 'GHS',
+            callback: function(response){
+                alert('Payment complete! Reference: ' + response.reference);
+            },
+            onClose: function(){
+                alert('Payment window closed.');
+            }
+        });
+        handler.openIframe();
+    }
+
+    function joinWaitlist(service) {
+        let name = document.getElementById(service+'-name').value;
+        let contact = document.getElementById(service+'-contact').value;
+        if(name && contact) {
+            alert("Thank you! You’ll be notified when this service becomes available.");
+            document.getElementById(service+'-form').reset();
+        } else {
+            alert("Please enter your name and email/WhatsApp.");
+        }
+    }
+</script>
+</head>
+<body>
+
+<div class="banner">📢 Mobile Money payments now available — Book online instantly!</div>
+
+<header>
+    <h1>Duafe Natural Care</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about" class="bg-section">
+    <div class="bg-overlay">
+        <h2>About Me – Augustine Takyi</h2>
+        <p>I am a dedicated herbal medicine practitioner and energy healing facilitator, combining the wisdom of African herbal traditions with modern holistic practices. Through Duafe Natural Care, I offer natural herbal remedies, energy healing sessions, and transformative spiritual courses. My work is rooted in compassion, authenticity, and the belief that true healing restores balance to the body, mind, and spirit. Whether you seek physical relief, emotional peace, or spiritual growth, I provide a safe and supportive space for your healing journey.</p>
+    </div>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <p class="notice">⚠️ All healing sessions and courses are provided online. There are no physical packages shipped.</p>
+
+    <div class="service">
+        <h3>Seraphim Blueprint Session – GHS 500 (1 hour)</h3>
+        <p>The Seraphim Blueprint is a powerful energy healing system that works with high‑frequency angelic energies to restore balance, release deep‑rooted blockages, and activate your soul’s potential.</p>
+        <a href="javascript:void(0)" class="btn" onclick="payWithPaystack('Seraphim')">Book & Pay Now</a>
+        <p>Or Call/WhatsApp: <a href="https://wa.me/233507637902" target="_blank">+233 50 763 7902</a></p>
+    </div>
+
+    <div class="service">
+        <h3>Reiki Session – GHS 500 (1 hour)</h3>
+        <p>Reiki is a gentle yet powerful Japanese energy healing practice that channels universal life force energy to promote deep relaxation, reduce stress, and support natural healing.</p>
+        <a href="javascript:void(0)" class="btn" onclick="payWithPaystack('Reiki')">Book & Pay Now</a>
+        <p>Or Call/WhatsApp: <a href="https://wa.me/233507637902" target="_blank">+233 50 763 7902</a></p>
+    </div>
+
+    <div class="service bg-section">
+        <div class="bg-overlay">
+            <h3>Duafe Energy Healing Session</h3>
+            <span class="coming-soon">Coming Soon</span>
+            <p>Our signature Duafe Energy Healing Session is designed to align your body’s natural energy with the wisdom of African healing traditions.</p>
+            <form id="session-form">
+                <input type="text" id="session-name" placeholder="Your Name">
+                <input type="text" id="session-contact" placeholder="Email or WhatsApp">
+                <input type="submit" value="Join Waitlist" onclick="event.preventDefault(); joinWaitlist('session');">
+            </form>
+        </div>
+    </div>
+
+    <div class="service bg-section">
+        <div class="bg-overlay">
+            <h3>Duafe Energy Healing Course</h3>
+            <span class="coming-soon">Coming Soon</span>
+            <p>Learn the complete Duafe Energy Healing system and gain the skills to heal yourself and others using African herbal and spiritual techniques.</p>
+            <form id="course-form">
+                <input type="text" id="course-name" placeholder="Your Name">
+                <input type="text" id="course-contact" placeholder="Email or WhatsApp">
+                <input type="submit" value="Join Waitlist" onclick="event.preventDefault(); joinWaitlist('course');">
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>Contact: <a href="https://wa.me/233507637902" target="_blank">+233 50 763 7902</a> | Email: duafenaturalcare@gmail.com</p>
+</footer>
+
+<a href="https://wa.me/233507637902" target="_blank" class="whatsapp-btn">💬</a>
+
+</body>
+</html>
